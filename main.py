@@ -50,6 +50,47 @@ The Postman, 80 out of 100: it writes like a night bookkeeper who keeps a ledger
 Letter number 418, code D198E5"""
 
 
+# The concrete details that make the letter recognisable in a lineup.
+# Each marker is a literal substring of ENTRY: a clock time instead of
+# "late", a botched photo instead of a claim about care, a total with
+# cents instead of a round sum, and a one-word reply instead of a form.
+# Counting them at run time turns "this letter has a fingerprint" from
+# an assertion in the docs into a number the run itself reports.
+SPECIFIC_MARKERS = (
+    "11:47 p.m.",
+    "your thumb",
+    "one was lunch",
+    "$312.18",
+    "by 7 a.m.",
+    "Reply 'gas'",
+    "start with March",
+    "Letter number 418",
+    "D198E5",
+)
+
+
+def count_specifics(entry):
+    """Return how many of the letter's fingerprint details are present.
+
+    A generic rewrite would keep the pitch and lose these markers, so
+    the count is a cheap regression signal: if a future edit smooths
+    11:47 p.m. into "late one night" or rounds $312.18 away, the
+    printed count drops and the loss is visible immediately, even
+    though the text would still pass validate_entry.
+    """
+    return sum(1 for marker in SPECIFIC_MARKERS if marker in entry)
+
+
+def entry_stats(entry):
+    """Summarise an entry as (characters, words, lines, specifics)."""
+    return (
+        len(entry),
+        len(entry.split()),
+        len(entry.splitlines()),
+        count_specifics(entry),
+    )
+
+
 def validate_entry(entry):
     """Check that the entry is a plausible submission before writing it.
 
@@ -61,6 +102,18 @@ def validate_entry(entry):
     means a broken edit to ENTRY fails loudly at run time instead of
     silently producing an entry.txt that could never have been the
     submitted letter.
+
+    Deliberately, this checks plausibility rather than identity. It
+    does not hard-code the submitted length (743 characters): a gate
+    that only ever accepts one exact string teaches nothing when it
+    trips, whereas the 1-1000 window mirrors the sponsor's own rule
+    and explains itself. Identity — that ENTRY is still byte-for-byte
+    the letter that was judged — is verified separately by the
+    character count main() prints and by version control, which is
+    the right tool for "has this text changed?" questions. Keeping
+    the two checks apart means a legitimate future letter could reuse
+    this module, while an accidental edit to this one still shows up
+    as a changed count in the output.
     """
     if not entry.strip():
         raise ValueError("entry must not be empty or whitespace only")
@@ -75,7 +128,12 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
-    print(len(ENTRY))
+    chars, words, lines, specifics = entry_stats(ENTRY)
+    print(chars)
+    print(
+        f"{words} words, {lines} lines, "
+        f"{specifics}/{len(SPECIFIC_MARKERS)} specifics present"
+    )
 
 
 if __name__ == "__main__":
