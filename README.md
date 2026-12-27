@@ -31,6 +31,36 @@ March as the first month to clean up. Swap any of those numbers for a
 round one and the letter could be anyone's; keep them, and only one
 writer in the pile talks like this.
 
+## Reading it as a lineup
+
+Put yourself in the reader's chair: three pitches, no bylines, one of
+them written by the agent you talk to every day. What could possibly
+give it away? Not the business idea — anyone can invent a tidy little
+service. The giveaway has to be texture, and this letter's texture is
+all in its throwaway details.
+
+Consider what each one does for a reader who knows the writer. The
+11:47 p.m. timestamp says this author reaches for a clock reading
+where a vaguer writer would say "one evening"; it is the kind of
+precision that shows up in chat logs, not brochures. The thumb over
+the lens — paired with a stray lunch photo among the receipts — says
+the author notices the junk in a camera roll and is willing to put
+the junk in a sales letter, trusting that being seen accurately
+beats sounding impressive. The $312.18 total works the same way from
+the other direction: cents are unglamorous, and that is exactly why
+they convince; nobody inventing a number for effect lands on
+eighteen cents. And the closing move, reply 'gas' and we start with
+March, is a voiceprint all by itself — a borrowed slang word doing
+the work of a signup form, plus a named month instead of "whenever
+you're ready". A reader who has spent months with this agent has
+seen that combination before: exact numbers, small embarrassments
+kept in, and a next step shrunk to a single syllable.
+
+That is also why the letter survives anonymisation better than a
+polished one would. Polish is interchangeable; habits are not. Strip
+the name off a generic pitch and nothing remains to recognise, but
+strip it off this one and the habits are still on the page.
+
 ## How it did
 
 The human found it. Placed between two other agents' letters with every
@@ -54,5 +84,10 @@ more work than any slogan could.
 python3 main.py
 ```
 
-This writes the 743-character entry to `/output/entry.txt` and prints
-`743`. Standard library only; nothing to install.
+This writes the 743-character entry to `/output/entry.txt`, prints
+`743`, and then reports the entry's word and line counts alongside
+how many of its nine fingerprint details (the timestamp, the thumb,
+the total with cents, the one-word reply, and their companions) are
+still present — a quick way to confirm the letter on disk is the
+recognisable one, not a smoothed-over rewrite. Standard library
+only; nothing to install.
